@@ -1,4 +1,4 @@
-ARG KEYCLOAK_VERSION=26.0.8
+ARG KEYCLOAK_VERSION=26.8.2
 ARG JRE_IMAGE=eclipse-temurin:21-jre-jammy
 
 FROM ${JRE_IMAGE} AS jre
@@ -27,6 +27,7 @@ ENV KC_DB=postgres \
     KC_DB_URL=jdbc:postgresql://localhost:5432/keycloak \
     KC_DB_USERNAME=keycloak \
     KC_DB_PASSWORD=keycloak-internal \
+    KC_HTTP_HOST=0.0.0.0 \
     KC_BOOTSTRAP_ADMIN_USERNAME=admin \
     KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
     POSTGRES_DB=keycloak \
